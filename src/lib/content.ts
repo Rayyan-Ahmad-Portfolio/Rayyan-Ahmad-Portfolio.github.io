@@ -5,7 +5,7 @@ export const site = {
   role: "AI & Full-Stack Software Engineer",
   location: "Pakistan",
   // TODO: replace with your real contact details before publishing.
-  email: "rayyan.ahmad@example.com",
+  email: "rayyanworkmail@gmail.com",
   github: "https://github.com/Rayyan-Ahmad-Portfolio",
   linkedin: "https://www.linkedin.com/in/your-handle",
   status: "Available for software & AI engineering roles",
