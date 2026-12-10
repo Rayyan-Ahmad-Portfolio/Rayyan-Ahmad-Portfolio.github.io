@@ -1,0 +1,85 @@
+@import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+@import "lenis/dist/lenis.css";
+
+/*
+  Palette: a radiology reading room.
+  ink    — cool blue-black background, like a PACS viewer
+  panel  — raised surfaces
+  line   — hairlines and borders
+  bone   — primary text
+  dim    — secondary text
+  marker — annotation yellow, the only accent (focus, status, measurements)
+*/
+@theme {
+  --color-ink: #0c1116;
+  --color-panel: #121a22;
+  --color-panel-2: #17212b;
+  --color-line: #223140;
+  --color-bone: #e6e9ec;
+  --color-dim: #8b9aa8;
+  --color-marker: #f2c94c;
+
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
+
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+html {
+  background: var(--color-ink);
+  color: var(--color-bone);
+  color-scheme: dark;
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-marker);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-marker);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Section anchors land below the sticky nav */
+section[id] {
+  scroll-margin-top: 6rem;
+}
+
+.display {
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 100;
+  letter-spacing: -0.035em;
+  line-height: 0.92;
+}
+
+/* Faint scan-line grid used behind the hero */
+.viewer-grid {
+  background-image:
+    linear-gradient(to right, rgb(34 49 64 / 0.45) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(34 49 64 / 0.45) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, black 30%, transparent 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
