@@ -30,6 +30,12 @@ Before publishing, replace `email` and `linkedin` there with your real details.
 The contact form opens the visitor's email app with the message filled in.
 To receive messages directly, connect it to a form service or a Next.js route handler.
 
-## Deploy
+## Deploy to GitHub Pages
 
-Push to GitHub, then import the repo at vercel.com.
+1. Push this folder to GitHub (branch `main`).
+2. On GitHub, open the repo: Settings → Pages → Source: **GitHub Actions**.
+3. Every push to `main` now builds and publishes the site automatically
+   (`.github/workflows/deploy.yml`). Watch progress in the Actions tab.
+
+If the repo is named `<username>.github.io`, the site is at `https://<username>.github.io`.
+Any other repo name is published at `https://<username>.github.io/<repo-name>`.
